@@ -1,0 +1,69 @@
+\section{Introduction \& Fundamental Spectral Efficiency}
+
+\subsection{Discrete Memoryless Channel \& Instantaneous SINR}
+\paragraph{Equation (1.3) -- Discrete Memoryless Single-Input Single-Output (SISO) Channel}
+\begin{equation}
+y = h x + n
+\end{equation}
+\textit{Description:} Basic complex-valued memoryless fading channel model where $x \in \mathbb{C}$ is the transmit signal with power $\mathbb{E}\{|x|^2\} \le p$, $h \in \mathbb{C}$ is the channel response, and $n \sim \mathcal{NC}(0, \sigma^2)$ is independent complex Gaussian noise.
+
+\paragraph{Equation (1.11) -- Instantaneous Signal-to-Interference-plus-Noise Ratio (SINR)}
+\begin{equation}
+\text{SINR} = \frac{p|h|^2}{p\upsilon + \sigma^2}
+\end{equation}
+\textit{Description:} Standard ratio of desired signal power to the sum of interference power ($p\upsilon$) and noise power ($\sigma^2$), forming the base of logarithmic spectral efficiency (SE) expressions $\log_2(1 + \text{SINR})$.
+
+\subsection{Wyner Model Spectral Efficiency Bounds}
+\paragraph{Equation (1.17) -- Achievable Uplink SE in Line-of-Sight (LoS)}
+\begin{equation}
+\text{SE}_{\text{LoS}} = \log_2\left(1 + \frac{1}{\bar{\beta} + \frac{1}{\text{SNR}_0}}\right)
+\end{equation}
+\textit{Description:} Achievable UL spectral efficiency for a single-antenna user in a symmetric two-cell Wyner model under Line-of-Sight (LoS) propagation, where $\bar{\beta}$ is the inter-cell to intra-cell channel gain ratio and $\text{SNR}_0 = p\beta_{00}/\sigma^2$.
+
+\paragraph{Equation (1.18) -- Achievable Uplink SE in Non-Line-of-Sight (NLoS)}
+\begin{equation}
+\text{SE}_{\text{NLoS}} = \frac{e^{\frac{1}{\text{SNR}_0}} E_1\left(\frac{1}{\text{SNR}_0}\right) - e^{\frac{1}{\text{SNR}_0\bar{\beta}}} E_1\left(\frac{1}{\text{SNR}_0\bar{\beta}}\right)}{\log_e(2)(1-\bar{\beta})}
+\end{equation}
+\textit{Description:} Exact closed-form ergodic UL spectral efficiency under NLoS Rayleigh fading ($\bar{\beta} \neq 1$), where $E_1(x) = \int_1^\infty \frac{e^{-xu}}{u} du$ is the exponential integral function.
+
+\subsection{Maximum Ratio (MR) Combining in SIMO Channels}
+\paragraph{Equation (1.26) -- Maximum Ratio (MR) Combining Vector}
+\begin{equation}
+\mathbf{v}_0 = \mathbf{h}_{00}
+\end{equation}
+\textit{Description:} Single-user SIMO receive combining vector that maximizes the desired signal power to combining vector norm ratio $|\mathbf{v}_0^H \mathbf{h}_{00}|^2 / \|\mathbf{v}_0\|^2$.
+
+\paragraph{Equation (1.27) -- Achievable UL SE with MR Combining (LoS)}
+\begin{equation}
+\text{SE}_{\text{LoS}} = \log_2\left(1 + \frac{M}{\bar{\beta} \, g(\phi_0, \phi_1) + \frac{1}{\text{SNR}_0}}\right)
+\end{equation}
+\textit{Description:} Achievable UL SE with $M$ base station (BS) receive antennas using MR combining under LoS propagation, exhibiting an array gain of $M$.
+
+\paragraph{Equation (1.28) -- Array Beamforming Interference Pattern Function}
+\begin{equation}
+g(\phi, \psi) = \begin{cases}
+\frac{\sin^2\left(\pi d_H M (\sin\phi - \sin\psi)\right)}{M \sin^2\left(\pi d_H (\sin\phi - \sin\psi)\right)} & \text{if } \sin\phi \neq \sin\psi \\
+M & \text{if } \sin\phi = \sin\psi
+\end{cases}
+\end{equation}
+\textit{Description:} Directional spatial gain function of a Uniform Linear Array (ULA) with $M$ antennas and antenna spacing $d_H$ (in wavelengths) between angles of arrival $\phi$ and $\psi$.
+
+\paragraph{Equation (1.32) -- Lower Bound on UL SE with MR Combining (NLoS)}
+\begin{equation}
+\text{SE}_{\text{NLoS}} \ge \log_2\left(1 + \frac{M - 1}{\bar{\beta} + \frac{1}{\text{SNR}_0}}\right)
+\end{equation}
+\textit{Description:} Tight closed-form lower bound on the NLoS SIMO ergodic capacity with MR combining, showing a linear array gain of $(M-1)$.
+
+\subsection{Multiuser MIMO Signal Detection}
+\paragraph{Equation (1.42) -- Multicell Minimum Mean-Squared Error (M-MMSE) Combining (Known Channels)}
+\begin{equation}
+\mathbf{v}_{0k} = p_{0k} \left( \sum_{i=1}^K p_{0i} \mathbf{h}_{00i} \mathbf{h}_{00i}^H + \sum_{i=1}^K p_{1i} \mathbf{h}_{10i} \mathbf{h}_{10i}^H + \sigma^2 \mathbf{I}_M \right)^{-1} \mathbf{h}_{00k}
+\end{equation}
+\textit{Description:} Linear receive combining vector for user $k$ in cell 0 that maximizes instantaneous SINR and minimizes mean-squared error by spatial whitening of multi-cell interference.
+
+\paragraph{Equation (1.44) -- Lower Bound on Multiuser Sum SE with MR Combining (NLoS)}
+\begin{equation}
+\text{SE}_{\text{NLoS}}^{\text{sum}} \ge K \log_2\left(1 + \frac{M - 1}{(K-1) + K\bar{\beta} + \frac{1}{\text{SNR}_0}}\right)
+\end{equation}
+\textit{Description:} Closed-form lower bound on the sum spectral efficiency per cell with $K$ active users using MR combining under uncorrelated NLoS Rayleigh fading.
+

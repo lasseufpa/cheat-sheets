@@ -1,0 +1,41 @@
+\documentclass[10pt,a4paper,twocolumn]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{booktabs}
+%\usepackage{microtype}
+\usepackage[margin=1.15cm,columnsep=0.55cm]{geometry}
+\usepackage{enumitem}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlist{nosep,leftmargin=*}
+\newcommand{\jj}{\mathrm{j}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\ROC}{\operatorname{ROC}}
+\newcommand{\img}[2][]{\begin{center}\includegraphics[width=\linewidth,#1]{#2}\end{center}}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Cheat sheet -- 2nd Digital Communications exam @ UFPA}\par
+\end{center}
+
+%\input{/ak_bootor/latex/definitions.tex}
+\input{../definitions.tex}
+\input{../sheets_definitions.tex}
+
+
+\input{mimo_ch_1_basics.tex}
+\input{mimo_ch_2_network.tex}
+\input{mimo_ch_3_ch_estimation.tex}
+\input{mimo_ch_4_se.tex}
+
+% below is not included in the second exam:
+% \input{mimo_ch_567_others.tex}
+
+\end{document}
+
