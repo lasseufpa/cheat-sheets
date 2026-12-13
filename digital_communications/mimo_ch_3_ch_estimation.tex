@@ -3,61 +3,61 @@
 \subsection{Ergodic Uplink Capacity Lower Bound}
 \paragraph{Equation (4.2) \& (4.3) -- Ergodic Uplink Capacity Lower Bound (Theorem 4.1)}
 \begin{equation}
-\text{SE}_{jk}^{\text{UL}} = \frac{\tau_u}{\tau_c} \mathbb{E}\left\{ \log_2\left( 1 + \text{SINR}_{jk}^{\text{UL}} \right) \right\}
+\maxsizebox{\columnwidth}{!}{$\displaystyle \text{SE}_{jk}^{\text{UL}} = \frac{\tau_u}{\tau_c} \mathbb{E}\left\{ \log_2\left( 1 + \text{SINR}_{jk}^{\text{UL}} \right) \right\}$}
 \end{equation}
 \begin{equation}
-\text{SINR}_{jk}^{\text{UL}} = \frac{p_{jk} |\mathbf{v}_{jk}^H \hat{\mathbf{h}}_{jjk}|^2}{\sum_{l=1}^L \sum_{\substack{i=1 \\ (l,i)\neq(j,k)}}^{K_l} p_{li} |\mathbf{v}_{jk}^H \hat{\mathbf{h}}_{li}^j|^2 + \mathbf{v}_{jk}^H \left( \sum_{l=1}^L \sum_{i=1}^{K_l} p_{li} \mathbf{C}_{li}^j + \sigma_{\text{UL}}^2 \mathbf{I}_{M_j} \right) \mathbf{v}_{jk}}
+\maxsizebox{\columnwidth}{!}{$\displaystyle \text{SINR}_{jk}^{\text{UL}} = \frac{p_{jk} |\mathbf{v}_{jk}^H \hat{\mathbf{h}}_{jjk}|^2}{\sum_{l=1}^L \sum_{\substack{i=1 \\ (l,i)\neq(j,k)}}^{K_l} p_{li} |\mathbf{v}_{jk}^H \hat{\mathbf{h}}_{li}^j|^2 + \mathbf{v}_{jk}^H \left( \sum_{l=1}^L \sum_{i=1}^{K_l} p_{li} \mathbf{C}_{li}^j + \sigma_{\text{UL}}^2 \mathbf{I}_{M_j} \right) \mathbf{v}_{jk}}$}
 \end{equation}
 \textit{Description:} Rigorous lower bound on ergodic UL channel capacity treating estimation error as worst-case Gaussian noise, evaluated for arbitrary receive combining vectors $\mathbf{v}_{jk}$.
 
 \subsection{Combining Vector Definitions}
 \paragraph{Equation (4.4) -- Practical Multicell MMSE (M-MMSE) Combining Vector}
 \begin{equation}
-\mathbf{v}_{jk} = p_{jk} \left( \sum_{l=1}^L \sum_{i=1}^{K_l} p_{li} \left( \hat{\mathbf{h}}_{li}^j (\hat{\mathbf{h}}_{li}^j)^H + \mathbf{C}_{li}^j \right) + \sigma_{\text{UL}}^2 \mathbf{I}_{M_j} \right)^{-1} \hat{\mathbf{h}}_{jjk}
+\maxsizebox{\columnwidth}{!}{$\displaystyle \mathbf{v}_{jk} = p_{jk} \left( \sum_{l=1}^L \sum_{i=1}^{K_l} p_{li} \left( \hat{\mathbf{h}}_{li}^j (\hat{\mathbf{h}}_{li}^j)^H + \mathbf{C}_{li}^j \right) + \sigma_{\text{UL}}^2 \mathbf{I}_{M_j} \right)^{-1} \hat{\mathbf{h}}_{jjk}$}
 \end{equation}
 \textit{Description:} Optimal combining vector under imperfect channel estimates maximizing instantaneous UL SINR and minimizing conditional MSE.
 
 \paragraph{Equation (4.8) -- Single-Cell MMSE (S-MMSE) Combining Matrix}
 \begin{equation}
-\mathbf{V}_j^{\text{S-MMSE}} = \left( \hat{\mathbf{H}}_{jj} \mathbf{P}_j \hat{\mathbf{H}}_{jj}^H + \sum_{i=1}^{K_j} p_{ji} \mathbf{C}_{ji}^j + \sum_{l\neq j}^L \sum_{i=1}^{K_l} p_{li} \mathbf{R}_{li}^j + \sigma_{\text{UL}}^2 \mathbf{I}_{M_j} \right)^{-1} \hat{\mathbf{H}}_{jj} \mathbf{P}_j
+\maxsizebox{\columnwidth}{!}{$\displaystyle \mathbf{V}_j^{\text{S-MMSE}} = \left( \hat{\mathbf{H}}_{jj} \mathbf{P}_j \hat{\mathbf{H}}_{jj}^H + \sum_{i=1}^{K_j} p_{ji} \mathbf{C}_{ji}^j + \sum_{l\neq j}^L \sum_{i=1}^{K_l} p_{li} \mathbf{R}_{li}^j + \sigma_{\text{UL}}^2 \mathbf{I}_{M_j} \right)^{-1} \hat{\mathbf{H}}_{jj} \mathbf{P}_j$}
 \end{equation}
 \textit{Description:} Suboptimal combining scheme requiring channel estimates only for intra-cell users.
 
 \paragraph{Equation (4.9) -- Regularized Zero-Forcing (RZF) Combining Matrix}
 \begin{equation}
-\mathbf{V}_j^{\text{RZF}} = \hat{\mathbf{H}}_{jj} \left( \hat{\mathbf{H}}_{jj}^H \hat{\mathbf{H}}_{jj} + \sigma_{\text{UL}}^2 \mathbf{P}_j^{-1} \right)^{-1}
+\maxsizebox{\columnwidth}{!}{$\displaystyle \mathbf{V}_j^{\text{RZF}} = \hat{\mathbf{H}}_{jj} \left( \hat{\mathbf{H}}_{jj}^H \hat{\mathbf{H}}_{jj} + \sigma_{\text{UL}}^2 \mathbf{P}_j^{-1} \right)^{-1}$}
 \end{equation}
 \textit{Description:} Inverts a $K_j \times K_j$ matrix instead of $M_j \times M_j$, balancing interference suppression and desired signal amplification.
 
 \paragraph{Equation (4.10) -- Zero-Forcing (ZF) Combining Matrix}
 \begin{equation}
-\mathbf{V}_j^{\text{ZF}} = \hat{\mathbf{H}}_{jj} \left( \hat{\mathbf{H}}_{jj}^H \hat{\mathbf{H}}_{jj} \right)^{-1}
+\maxsizebox{\columnwidth}{!}{$\displaystyle \mathbf{V}_j^{\text{ZF}} = \hat{\mathbf{H}}_{jj} \left( \hat{\mathbf{H}}_{jj}^H \hat{\mathbf{H}}_{jj} \right)^{-1}$}
 \end{equation}
 \textit{Description:} Pseudo-inverse of estimated channel matrix, completely canceling intra-cell interference on average when $M_j \ge K_j$.
 
 \paragraph{Equation (4.11) -- Maximum Ratio (MR) Combining Matrix}
 \begin{equation}
-\mathbf{V}_j^{\text{MR}} = \hat{\mathbf{H}}_{jj}
+\maxsizebox{\columnwidth}{!}{$\displaystyle \mathbf{V}_j^{\text{MR}} = \hat{\mathbf{H}}_{jj}$}
 \end{equation}
 \textit{Description:} Low-complexity matrix-inversion-free receive combining matrix.
 
 \subsection{Use-and-Then-Forget (UatF) Bound \& Downlink Hardening Bound}
 \paragraph{Equation (4.14) -- Use-and-Then-Forget (UatF) Ergodic Capacity Bound}
 \begin{equation}
-\text{SINR}_{jk}^{\text{UatF}} = \frac{p_{jk} |\mathbb{E}\{\mathbf{v}_{jk}^H \mathbf{h}_{jjk}\}|^2}{\sum_{l=1}^L \sum_{i=1}^{K_l} p_{li} \mathbb{E}\{|\mathbf{v}_{jk}^H \mathbf{h}_{li}^j|^2\} - p_{jk} |\mathbb{E}\{\mathbf{v}_{jk}^H \mathbf{h}_{jjk}\}|^2 + \sigma_{\text{UL}}^2 \mathbb{E}\{\|\mathbf{v}_{jk}\|^2\}}
+\maxsizebox{\columnwidth}{!}{$\displaystyle \text{SINR}_{jk}^{\text{UatF}} = \frac{p_{jk} |\mathbb{E}\{\mathbf{v}_{jk}^H \mathbf{h}_{jjk}\}|^2}{\sum_{l=1}^L \sum_{i=1}^{K_l} p_{li} \mathbb{E}\{|\mathbf{v}_{jk}^H \mathbf{h}_{li}^j|^2\} - p_{jk} |\mathbb{E}\{\mathbf{v}_{jk}^H \mathbf{h}_{jjk}\}|^2 + \sigma_{\text{UL}}^2 \mathbb{E}\{\|\mathbf{v}_{jk}\|^2\}}$}
 \end{equation}
 \textit{Description:} Deterministic effective SINR capacity lower bound relying on channel hardening, valid for any combining vector and channel distribution.
 
 \paragraph{Equation (4.26) -- Downlink Hardening Capacity Lower Bound}
 \begin{equation}
-\text{SINR}_{jk}^{\text{DL}} = \frac{\rho_{jk} |\mathbb{E}\{\mathbf{w}_{jk}^H \mathbf{h}_{jjk}\}|^2}{\sum_{l=1}^L \sum_{i=1}^{K_l} \rho_{li} \mathbb{E}\{|\mathbf{w}_{li}^H \mathbf{h}_{jlk}|^2\} - \rho_{jk} |\mathbb{E}\{\mathbf{w}_{jk}^H \mathbf{h}_{jjk}\}|^2 + \sigma_{\text{DL}}^2}
+\maxsizebox{\columnwidth}{!}{$\displaystyle \text{SINR}_{jk}^{\text{DL}} = \frac{\rho_{jk} |\mathbb{E}\{\mathbf{w}_{jk}^H \mathbf{h}_{jjk}\}|^2}{\sum_{l=1}^L \sum_{i=1}^{K_l} \rho_{li} \mathbb{E}\{|\mathbf{w}_{li}^H \mathbf{h}_{jlk}|^2\} - \rho_{jk} |\mathbb{E}\{\mathbf{w}_{jk}^H \mathbf{h}_{jjk}\}|^2 + \sigma_{\text{DL}}^2}$}
 \end{equation}
 \textit{Description:} Achievable DL effective SINR bound assuming users detect data relying only on channel hardening (knowledge of average precoded channel $\mathbb{E}\{\mathbf{w}_{jk}^H \mathbf{h}_{jjk}\}$).
 
 \subsection{Uplink-Downlink Duality}
 \paragraph{Equation (4.32) -- UL-DL Duality Power Allocation Mapping}
 \begin{equation}
-\boldsymbol{\rho} = \frac{\sigma_{\text{DL}}^2}{\sigma_{\text{UL}}^2} \left( \mathbf{D}^{-1} - \mathbf{B} \right)^{-1} \mathbf{D}^{-1} \mathbf{p}
+\maxsizebox{\columnwidth}{!}{$\displaystyle \boldsymbol{\rho} = \frac{\sigma_{\text{DL}}^2}{\sigma_{\text{UL}}^2} \left( \mathbf{D}^{-1} - \mathbf{B} \right)^{-1} \mathbf{D}^{-1} \mathbf{p}$}
 \end{equation}
 \textit{Description:} Exact transformation mapping UL transmit powers $\mathbf{p}$ to DL transmit powers $\boldsymbol{\rho}$ to achieve identical SINRs for all users in UL and DL under normalized duality precoders $\mathbf{w}_{jk} = \mathbf{v}_{jk}/\|\mathbf{v}_{jk}\|$.
 

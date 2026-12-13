@@ -3,26 +3,26 @@
 \subsection{Correlated Rayleigh Fading \& Generative Expansion}
 \paragraph{Equation (2.1) -- Correlated Rayleigh Fading Distribution}
 \begin{equation}
-\mathbf{h}_{ljk} \sim \mathcal{NC}\left(\mathbf{0}_{M_j}, \mathbf{R}_{ljk}\right)
+\maxsizebox{\columnwidth}{!}{$\displaystyle \mathbf{h}_{ljk} \sim \mathcal{NC}\left(\mathbf{0}_{M_j}, \mathbf{R}_{ljk}\right)$}
 \end{equation}
 \textit{Description:} Zero-mean complex Gaussian channel vector between user $k$ in cell $l$ and BS $j$ with $M_j$ antennas, defined by positive semi-definite spatial correlation matrix $\mathbf{R}_{ljk} \in \mathbb{C}^{M_j \times M_j}$.
 
 \paragraph{Equation (2.4) -- Karhunen-Lo\`eve Expansion (Generative Model)}
 \begin{equation}
-\mathbf{h} = \mathbf{U} \mathbf{D}^{1/2} \mathbf{e}
+\maxsizebox{\columnwidth}{!}{$\displaystyle \mathbf{h} = \mathbf{U} \mathbf{D}^{1/2} \mathbf{e}$}
 \end{equation}
 \textit{Description:} Generative representation of correlated channel $\mathbf{h} \sim \mathcal{NC}(\mathbf{0}, \mathbf{R})$ where $\mathbf{R} = \mathbf{U} \mathbf{D} \mathbf{U}^H$ is the eigenvalue decomposition with rank $r$, and $\mathbf{e} \sim \mathcal{NC}(\mathbf{0}_r, \mathbf{I}_r)$.
 
 \subsection{Local Scattering Correlation Model}
 \paragraph{Equation (2.23) -- Spatial Correlation Matrix Element in Local Scattering}
 \begin{equation}
-[\mathbf{R}]_{l,m} = \beta \int e^{2\pi j d_H (l-m) \sin(\bar{\phi})} f(\bar{\phi}) d\bar{\phi}
+\maxsizebox{\columnwidth}{!}{$\displaystyle [\mathbf{R}]_{l,m} = \beta \int e^{2\pi j d_H (l-m) \sin(\bar{\phi})} f(\bar{\phi}) d\bar{\phi}$}
 \end{equation}
 \textit{Description:} Entry $(l,m)$ of Toeplitz spatial correlation matrix $\mathbf{R}$ for a ULA under localized multipath scattering, where $f(\bar{\phi})$ is the angular probability density function around nominal angle $\phi$.
 
 \paragraph{Equation (2.24) / (2.25) -- Rank-One Array Response Limit}
 \begin{equation}
-\mathbf{R} = \beta \mathbf{a}(\phi) \mathbf{a}^H(\phi), \quad \mathbf{a}(\phi) = \begin{bmatrix} 1 & e^{2\pi j d_H \sin\phi} & \dots & e^{2\pi j d_H (M-1)\sin\phi} \end{bmatrix}^T
+\maxsizebox{\columnwidth}{!}{$\displaystyle \mathbf{R} = \beta \mathbf{a}(\phi) \mathbf{a}^H(\phi), \quad \mathbf{a}(\phi) = \begin{bmatrix} 1 & e^{2\pi j d_H \sin\phi} & \dots & e^{2\pi j d_H (M-1)\sin\phi} \end{bmatrix}^T$}
 \end{equation}
 \textit{Description:} Rank-one spatial correlation matrix resulting when angular standard deviation $\sigma_\phi \to 0$ (pure Line-of-Sight wave arrival).
 
