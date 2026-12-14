@@ -41,12 +41,12 @@
 \end{equation}
 \textit{Description:} Low-complexity matrix-inversion-free receive combining matrix.
 
-\subsection{Use-and-Then-Forget (UatF) Bound \& Downlink Hardening Bound}
-\paragraph{Equation (4.14) -- Use-and-Then-Forget (UatF) Ergodic Capacity Bound}
-\begin{equation}
-\maxsizebox{\columnwidth}{!}{$\displaystyle \text{SINR}_{jk}^{\text{UatF}} = \frac{p_{jk} |\mathbb{E}\{\mathbf{v}_{jk}^H \mathbf{h}_{jjk}\}|^2}{\sum_{l=1}^L \sum_{i=1}^{K_l} p_{li} \mathbb{E}\{|\mathbf{v}_{jk}^H \mathbf{h}_{li}^j|^2\} - p_{jk} |\mathbb{E}\{\mathbf{v}_{jk}^H \mathbf{h}_{jjk}\}|^2 + \sigma_{\text{UL}}^2 \mathbb{E}\{\|\mathbf{v}_{jk}\|^2\}}$}
-\end{equation}
-\textit{Description:} Deterministic effective SINR capacity lower bound relying on channel hardening, valid for any combining vector and channel distribution.
+%\subsection{Use-and-Then-Forget (UatF) Bound \& Downlink Hardening Bound}
+%\paragraph{Equation (4.14) -- Use-and-Then-Forget (UatF) Ergodic Capacity Bound}
+%\begin{equation}
+%\maxsizebox{\columnwidth}{!}{$\displaystyle \text{SINR}_{jk}^{\text{UatF}} = \frac{p_{jk} |\mathbb{E}\{\mathbf{v}_{jk}^H \mathbf{h}_{jjk}\}|^2}{\sum_{l=1}^L \sum_{i=1}^{K_l} p_{li} \mathbb{E}\{|\mathbf{v}_{jk}^H \mathbf{h}_{li}^j|^2\} - p_{jk} |\mathbb{E}\{\mathbf{v}_{jk}^H \mathbf{h}_{jjk}\}|^2 + \sigma_{\text{UL}}^2 \mathbb{E}\{\|\mathbf{v}_{jk}\|^2\}}$}
+%\end{equation}
+%\textit{Description:} Deterministic effective SINR capacity lower bound relying on channel hardening, valid for any combining vector and channel distribution.
 
 \paragraph{Equation (4.26) -- Downlink Hardening Capacity Lower Bound}
 \begin{equation}
@@ -54,9 +54,9 @@
 \end{equation}
 \textit{Description:} Achievable DL effective SINR bound assuming users detect data relying only on channel hardening (knowledge of average precoded channel $\mathbb{E}\{\mathbf{w}_{jk}^H \mathbf{h}_{jjk}\}$).
 
-\subsection{Uplink-Downlink Duality}
-\paragraph{Equation (4.32) -- UL-DL Duality Power Allocation Mapping}
-\begin{equation}
-\maxsizebox{\columnwidth}{!}{$\displaystyle \boldsymbol{\rho} = \frac{\sigma_{\text{DL}}^2}{\sigma_{\text{UL}}^2} \left( \mathbf{D}^{-1} - \mathbf{B} \right)^{-1} \mathbf{D}^{-1} \mathbf{p}$}
-\end{equation}
-\textit{Description:} Exact transformation mapping UL transmit powers $\mathbf{p}$ to DL transmit powers $\boldsymbol{\rho}$ to achieve identical SINRs for all users in UL and DL under normalized duality precoders $\mathbf{w}_{jk} = \mathbf{v}_{jk}/\|\mathbf{v}_{jk}\|$.
+%\subsection{Uplink-Downlink Duality}
+%\paragraph{Equation (4.32) -- UL-DL Duality Power Allocation Mapping}
+%\begin{equation}
+%\maxsizebox{\columnwidth}{!}{$\displaystyle \boldsymbol{\rho} = \frac{\sigma_{\text{DL}}^2}{\sigma_{\text{UL}}^2} \left( \mathbf{D}^{-1} - \mathbf{B} \right)^{-1} \mathbf{D}^{-1} \mathbf{p}$}
+%\end{equation}
+%\textit{Description:} Exact transformation mapping UL transmit powers $\mathbf{p}$ to DL transmit powers $\boldsymbol{\rho}$ to achieve identical SINRs for all users in UL and DL under normalized duality precoders $\mathbf{w}_{jk} = \mathbf{v}_{jk}/\|\mathbf{v}_{jk}\|$.

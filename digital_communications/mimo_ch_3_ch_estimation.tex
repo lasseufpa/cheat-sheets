@@ -1,9 +1,20 @@
 \section{Channel Estimation in Massive MIMO}
 \paragraph{Equation (3.1) -- Received UL pilot}
+Note the superscript $p$ is just to remind ``pilot''.
 \begin{equation}
 \mathbf{Y}_j^p = \underbrace{\sum_{k=1}^{K_j} \sqrt{p_{jk}} \mathbf{h}_{jk}^j \boldsymbol{\phi}_{jk}^{\mathrm{T}}}_{\text{Desired pilots}} + \underbrace{\sum_{\substack{l=1 \\ l \neq j}}^{L} \sum_{i=1}^{K_l} \sqrt{p_{li}} \mathbf{h}_{li}^j \boldsymbol{\phi}_{li}^{\mathrm{T}}}_{\text{Inter-cell pilots}} + \underbrace{\mathbf{N}_j^p}_{\text{Noise}}
 \end{equation}
 
+
+\paragraph{Equation (3.2) -- Processed received pilot.}
+BS \(j\) wants to estimate
+the channel \(\mathbf{h}_{li}^j\) from an arbitrary UE \(i\) in cell \(l\). The BS can then
+multiply/correlate \(\mathbf{Y}_j^p\) with the pilot sequence \(\boldsymbol{\phi}_{li}^{\star}\) of this UE, leading
+to the processed received pilot signal \(\mathbf{y}_{jli}^p \in \mathbb{C}^{M_j \times 1}\), given as
+\begin{equation}
+\mathbf{y}_{jli}^p = \mathbf{Y}_j^p \boldsymbol{\phi}_{li}^{\star} = \sum_{l'=1}^{L} \sum_{i'=1}^{K_{l'}} \sqrt{p_{l'i'}} \mathbf{h}_{l'i'}^j \boldsymbol{\phi}_{l'i'}^{\mathrm{T}} \boldsymbol{\phi}_{li}^{\star} + \mathbf{N}_j^p \boldsymbol{\phi}_{li}^{\star} \tag{3.2}
+\end{equation}
+which has the same dimension as \(\mathbf{h}_{li}^j\) (column vector).
 
 \subsection{MMSE Channel Estimation}
 \paragraph{Equation (3.9) \& (3.10) -- Minimum Mean-Square Error (MMSE) Channel Estimator}
@@ -31,7 +42,8 @@
 \begin{equation}
 \text{NMSE}_{li}^j = \frac{\text{tr}(\mathbf{C}_{li}^j)}{\text{tr}(\mathbf{R}_{li}^j)}
 \end{equation}
-\textit{Description:} Metric measuring relative estimation error per antenna, bounded between 0 (perfect estimation) and 1 (no channel knowledge).
+\textit{Description:} Metric measuring relative estimation error per antenna.
+%, bounded between 0 (perfect estimation) and 1 (no channel knowledge).
 
 \subsection{Low-Complexity Estimators}
 \paragraph{Equation (3.31) -- Element-Wise MMSE (EW-MMSE) Estimator}
