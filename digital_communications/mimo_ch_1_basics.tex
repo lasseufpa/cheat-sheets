@@ -1,5 +1,28 @@
 \section{Introduction \& Fundamental Spectral Efficiency}
 
+\subsection{Basic concepts}
+
+%==========================================================
+\paragraph{Number of complex-valued symbols in a coherence block:}
+\[
+\tau_c = B_c\, T_c.
+\] Proof:
+We have that $T_{sym} = \frac{1}{\Delta f}$ and then:
+\begin{align}
+N &= \frac{B_c}{\Delta f} \textrm{~(number of subcarriers)}\\
+M &= \frac{T_c}{T_{sym}}, \textrm{~(\# of OFDM symbols)}\\
+M &= \frac{T_c}{T_{sym}} = \frac{T_c}{1/\Delta f} = T_c\,\Delta f \\
+\tau_c &= N \cdot M = \frac{B_c}{\Delta f}\, T_c\, \Delta f = B_c\, T_c
+\end{align}
+
+%==========================================================
+\paragraph{Rules-of-thumb:
+}
+\begin{equation}
+T_c = \frac{\lambda}{4v}, \qquad B_c = \frac{1}{2T_d}
+\end{equation}
+
+
 \subsection{Discrete Memoryless Channel \& Instantaneous SINR}
 \paragraph{Equation (1.3) -- Discrete Memoryless Single-Input Single-Output (SISO) Channel}
 \begin{equation}
